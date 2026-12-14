@@ -133,7 +133,7 @@ html[data-reduced-motion="true"] *{animation:none!important;transition:none!impo
 </head><body>
 <header>
 <div class="brand"><a href="index.html" class="g ib" title="Home">←</a><div class="logo">⚛</div>
-<h1>CodexStudys<small>Premium Periodic Table · Tricks · NEET/JEE Quiz · Games · Courses</small></h1></div>
+<h1>CodexStudys<small>Premium Periodic Table · Tricks · NEET/JEE Quiz · Games · Courses · Speaker · Heatmap</small></h1></div>
 <div class="bar"><input id="q" class="g" type="search" placeholder="Search name, symbol, number…"><button id="snd" class="g ib" title="Sound">🔇</button><button id="fxb" class="g ib" title="Animation effects">✨</button><button id="th" class="g ib" title="Theme mode">🎨</button></div>
 </header>
 <nav class="tabs g"><button class="tab on" data-v="vt">🧪 Table</button><button class="tab" data-v="vk">🧠 Tricks</button><button class="tab" data-v="vq">🎯 NEET/JEE Quiz</button></nav>
@@ -305,8 +305,8 @@ CATS.forEach((c,i)=>{const b=document.createElement("button");b.className="chip"
 PN.forEach((n,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=n;b.onclick=()=>{st.st=st.st===i?null:i;[...$("sts").querySelectorAll(".chip")].forEach((x,j)=>x.classList.toggle("on",st.st===j));apply()};$("sts").append(b)});
 $("sts").prepend(Object.assign(document.createElement("b"),{textContent:"State @ temperature:",style:"font-size:.75rem;margin-right:4px"}));
 function apply(){const q=st.q.trim().toLowerCase();E.forEach(e=>{const p=ph(e,st.T);e.el.querySelector(".p").className="p s"+p;
-const m=(!q||e.n.toLowerCase().includes(q)||e.s.toLowerCase()==q||e.s.toLowerCase().startsWith(q)||String(e.z)==q)&&(st.cat===null||cat(e.z)===st.cat)&&(st.st===null||p===st.st)&&(!st.fav||FAV.has(e.s));e.el.classList.toggle("dim",!m)});
-const T=st.T;$("tv").textContent=st.K?T+" K":Math.round(T-273.15)+" °C"}
+const m=(!q||e.n.toLowerCase().includes(q)||e.s.toLowerCase()==q||e.s.toLowerCase().startsWith(q)||String(e.z)==q)&&(st.cat===null||cat(e.z)===st.cat)&&(st.st===null||p===st.st)&&(!st.fav||FAV.has(e.s))&&(!window.CXF||window.CXF(e));e.el.classList.toggle("dim",!m)});
+const T=st.T;$("tv").textContent=st.K?T+" K":Math.round(T-273.15)+" °C";window.CXH&&window.CXH()}
 $("q").oninput=e=>{st.q=e.target.value;apply()};$("tr").oninput=e=>{st.T=+e.target.value;apply()};$("tu").onclick=()=>{st.K=!st.K;apply()};
 let ac;$("snd").onclick=()=>{st.snd=!st.snd;$("snd").textContent=st.snd?"🔊":"🔇";beep(660)};
 function beep(f){if(!st.snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.18);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.2)}catch(_){}}
@@ -323,7 +323,7 @@ ${actBox(e)}${trickBox(e)}
 <div class="sec g"><h3>Thermodynamics</h3>${kv("Melting point",K(e.mp))}${kv("Boiling point",K(e.bp))}${kv("Density",u(e.rho,"g/cm³"))}</div>
 <div class="sec g"><h3>History</h3>${kv("Discovered by",e.by||"Known since antiquity")}${kv("Year",e.yr?e.yr:"Ancient")}</div>
 <div class="sec g"><h3>Hazards</h3><div class="hz">${h("🔥 Flammable",F.includes(" "+e.z+" "))}${h("☠️ Toxic",X.includes(" "+e.z+" ")||rad(e.z))}${h("⚠️ Reactive",R.includes(" "+e.z+" "))}${h("☢️ Radioactive",rad(e.z))}</div></div>`;
-document.body.classList.add("open");setTimeout(()=>show3d(shells(e.z),c),60)}
+document.body.classList.add("open");window.CXOPEN&&window.CXOPEN(e);setTimeout(()=>show3d(shells(e.z),c),60)}
 function close(){try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}document.body.classList.remove("open");cancelAnimationFrame(raf);beep(400)}
 $("x").onclick=close;$("ov").onclick=close;addEventListener("keydown",e=>e.key==="Escape"&&close());
 // ---------- 3D ----------
@@ -845,5 +845,5 @@ $("clrF").onclick=()=>{FAV.clear();saveFav();paintFav();apply();toast("Favorites
 paintFav();
 if(location.hash.length>1){const e=bySym[decodeURIComponent(location.hash.slice(1))];if(e)setTimeout(()=>open(e),300)}
 apply();
-</script><script src="upgrade.js" defer></script><script src="ncert.js" defer></script><script src="exam-data.js" defer></script><script src="exam.js" defer></script><script src="lab-data.js" defer></script><script src="lab-games.js" defer></script><script src="lab-courses.js" defer></script>
+</script><script src="upgrade.js" defer></script><script src="ncert.js" defer></script><script src="exam-data.js" defer></script><script src="exam.js" defer></script><script src="games.js" defer></script><script src="courses.js" defer></script><script src="table-plus.js" defer></script><script src="profile.js" defer></script><script src="navbars.js" defer></script>
 </body></html>

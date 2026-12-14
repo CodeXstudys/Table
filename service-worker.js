@@ -1,5 +1,5 @@
-const CACHE_NAME = "codex-studys-shell-v20";
-const SHELL_FILES = ["./index.html", "./app.js", "./profile.js", "./periodic-table.html", "./upgrade.js", "./ncert.js", "./exam-data.js", "./exam.js", "./lab-data.js", "./lab-games.js", "./lab-courses.js", "./offline.html", "./assets/periodic-table-thumb.svg", "./manifest.json", "./assets/icon-192.png", "./assets/icon-512.png"];
+const CACHE_NAME = "codex-studys-shell-v23";
+const SHELL_FILES = ["./index.html", "./app.js", "./profile.js", "./periodic-table.html", "./upgrade.js", "./ncert.js", "./exam-data.js", "./exam.js", "./games.js", "./courses.js", "./table-plus.js", "./navbars.js", "./offline.html", "./assets/periodic-table-thumb.svg", "./manifest.json", "./assets/icon-192.png", "./assets/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -52,7 +52,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Network-first for the app's own scripts so a new deploy is picked up immediately (cache only as offline fallback).
-  if (/\/(app|profile|upgrade|ncert|exam|exam-data|lab-data|lab-games|lab-courses)\.js$/.test(url.pathname)) {
+  if (/\/(app|profile|upgrade|ncert|exam|exam-data|games|courses|table-plus|navbars)\.js$/.test(url.pathname)) {
     event.respondWith(
       fetch(event.request, { cache: "no-cache" })
         .then((response) => {
